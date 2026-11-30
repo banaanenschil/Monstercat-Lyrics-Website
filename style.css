@@ -1,0 +1,76 @@
+/* Shared styles for every page of the lyrics site */
+:root {
+  --bg: #f6f6f8; --text: #1c1c22; --muted: #6b6b76; --accent: #6b4fd8; --accent-soft: #ece8fc;
+  --card: #ffffff; --line: #e4e4ea; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121216; --text: #ececf1; --muted: #9a9aa6; --accent: #a594f9; --accent-soft: #2a2540;
+    --card: #1c1c22; --line: #2e2e38; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); }
+
+/* ---------- Navigation ---------- */
+header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav { max-width: 1000px; margin: auto; padding: 12px 16px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+nav .logo { font-weight: 700; font-size: 18px; color: var(--accent); margin-right: auto; text-decoration: none; letter-spacing: -.01em; }
+nav a.link { color: var(--text); text-decoration: none; padding: 6px 14px; border-radius: 999px; font-size: 15px; transition: background .15s, color .15s; }
+nav a.link:hover, nav a.link.active { background: var(--accent-soft); color: var(--accent); }
+
+main { max-width: 1000px; margin: auto; padding: 24px 16px; }
+section { scroll-margin-top: 80px; margin-bottom: 56px; }
+h1 { font-size: 32px; letter-spacing: -.02em; margin: 0 0 8px; line-height: 1.2; }
+h2 { font-size: 24px; letter-spacing: -.01em; margin: 0 0 4px; }
+.subtitle { color: var(--muted); margin: 0 0 24px; }
+
+/* ---------- Album covers ---------- */
+.cover { position: relative; aspect-ratio: 1; display: grid; place-items: center; color: rgba(255,255,255,.85); font-size: 48px; overflow: hidden; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Placeholder colours (shown when there is no picture) */
+.c1 { background: linear-gradient(135deg, #6b4fd8, #c84fd8); }
+.c2 { background: linear-gradient(135deg, #1f8a70, #4fc3d8); }
+.c3 { background: linear-gradient(135deg, #d8704f, #d8c24f); }
+.c4 { background: linear-gradient(135deg, #2b2b3a, #5a5a78); }
+
+/* ---------- Album grid (home page) ---------- */
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.album { display: block; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.album:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.12); border-color: var(--accent); }
+.album-info { padding: 14px 16px 16px; }
+.album-info h3 { margin: 0; font-size: 16px; }
+.album-info .meta { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+/* ---------- Album page ---------- */
+.back { display: inline-block; margin-bottom: 20px; text-decoration: none; font-size: 15px; }
+.back:hover { text-decoration: underline; }
+.album-hero { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 32px; }
+.album-hero .cover { width: 240px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.18); font-size: 72px; flex-shrink: 0; }
+.album-hero .label { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.album-hero .meta { color: var(--muted); margin: 0; }
+.tracklist { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; counter-reset: track; }
+.tracklist li { counter-increment: track; border-top: 1px solid var(--line); }
+.tracklist li:first-child { border-top: 0; }
+.tracklist a, .tracklist span { display: flex; align-items: center; gap: 16px; padding: 14px 20px; color: var(--text); text-decoration: none; }
+.tracklist a::before, .tracklist span::before { content: counter(track); width: 24px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tracklist a:hover { background: var(--accent-soft); color: var(--accent); }
+.tracklist .no-lyrics { color: var(--muted); }
+.tracklist .no-lyrics::after { content: "No lyrics yet"; margin-left: auto; font-size: 13px; }
+@media (max-width: 560px) {
+  .album-hero { gap: 20px; }
+  .album-hero .cover { width: 100%; }
+}
+
+/* ---------- Songs ---------- */
+.song-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.song-list a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; text-decoration: none; color: var(--text); }
+.song-list a:hover { border-color: var(--accent); color: var(--accent); }
+.song { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow); scroll-margin-top: 80px; }
+.song h3 { margin: 0; font-size: 20px; }
+.artist { color: var(--muted); margin: 0 0 16px; }
+.lyrics { white-space: pre-wrap; font-family: inherit; margin: 0; font-size: 16px; }
+
+footer { text-align: center; color: var(--muted); padding: 32px 16px; font-size: 14px; border-top: 1px solid var(--line); }
