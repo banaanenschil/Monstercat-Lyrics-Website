@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyrics</title>
+  <style>
+    :root { --bg: #fafafa; --text: #222; --muted: #666; --accent: #6b4fd8; --card: #fff; --line: #e3e3e3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16161a; --text: #eee; --muted: #999; --accent: #a594f9; --card: #212128; --line: #33333d; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); }
+    nav { max-width: 800px; margin: auto; padding: 12px 16px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    nav .logo { font-weight: 700; color: var(--accent); margin-right: auto; }
+    nav a { color: var(--text); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    main { max-width: 800px; margin: auto; padding: 16px; }
+    section { scroll-margin-top: 70px; margin-bottom: 40px; }
+    .song { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; }
+    .song h3 { margin: 0; }
+    .artist { color: var(--muted); margin: 0 0 12px; }
+    .lyrics { white-space: pre-wrap; font-family: inherit; margin: 0; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    footer { text-align: center; color: var(--muted); padding: 24px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">🎵 Lyrics</span>
+      <a href="#home">Home</a>
+      <a href="#songs">Songs</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1>My Lyrics Collection</h1>
+      <p>Pick a song:</p>
+      <ul>
+        <li><a href="#song-1">Song Title 1 – Artist</a></li>
+        <li><a href="#song-2">Song Title 2 – Artist</a></li>
+        <!-- Add a new link here for each song: <li><a href="#song-3">Title – Artist</a></li> -->
+      </ul>
+    </section>
+
+    <section id="songs">
+      <h2>Songs</h2>
+
+      <!-- ===== HOW TO ADD A SONG =====
+           Copy one <article> block below, give it a new id (song-3, song-4...),
+           change the title/artist, and paste the lyrics between <pre ...> and </pre>.
+           Line breaks are kept exactly as you paste them. -->
+
+      <article class="song" id="song-1">
+        <h3>Song Title 1</h3>
+        <p class="artist">Artist Name</p>
+<pre class="lyrics">
+Paste lyrics here...
+Each line stays on its own line.
+
+Empty lines between verses are kept too.
+</pre>
+      </article>
+
+      <article class="song" id="song-2">
+        <h3>Song Title 2</h3>
+        <p class="artist">Artist Name</p>
+<pre class="lyrics">
+Paste lyrics here...
+</pre>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>A personal offline collection of song lyrics. Works by just opening this file in a browser.</p>
+    </section>
+  </main>
+
+  <footer><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
