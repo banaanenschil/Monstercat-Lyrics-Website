@@ -25,7 +25,6 @@
       <ul class="song-list">
         <li><a href="#song-1">Song Title 1 – Artist</a></li>
         <li><a href="#song-2">Song Title 2 – Artist</a></li>
-        <!-- Add a new link here for each song: <li><a href="#song-3">Title – Artist</a></li> -->
       </ul>
     </section>
 
@@ -34,16 +33,15 @@
       <h2>Albums</h2>
       <p class="subtitle">Click an album to see its songs.</p>
 
-      <!-- ===== HOW TO ADD AN ALBUM =====
-           1. Copy one <a class="album"> block below and change the text + href (album-5.html ...).
-           2. Copy album-1.html to the new file name (album-5.html) and edit it.
-           Pictures: put them in the "covers" folder (covers/album-5.jpg).
-           No picture? The coloured placeholder shows instead.
-           Placeholder colours: c1 (purple), c2 (teal), c3 (orange), c4 (grey). -->
+      <!-- HOW TO ADD AN ALBUM
+           1. Copy Monstercat001.html to a new page, e.g. Monstercat002.html, and edit it.
+           2. Copy one <a class="album"> card below and point its href to that page.
+           3. Cover picture (optional): covers/Monstercat002.jpg — a coloured placeholder shows until it exists.
+           Placeholder colours: c1 purple, c2 teal, c3 orange, c4 grey. -->
 
       <div class="album-grid">
         <a class="album" href="Monstercat001.html">
-          <div class="cover c1">♪<img src="covers/album-1.jpg" alt="Album Title 1 cover" onerror="this.remove()"></div>
+          <div class="cover c1">♪<img src="covers/Monstercat001.jpg" alt="Monstercat 001 - Launch Week cover" onerror="this.remove()"></div>
           <div class="album-info">
             <h3>Monstercat 001 - Launch Week</h3>
             <p class="meta">Monstercat · 2011</p>
@@ -81,15 +79,15 @@
       <h2>Songs</h2>
       <p class="subtitle">All lyrics.</p>
 
-      <!-- ===== HOW TO ADD A SONG =====
-           Copy one <article class="song"> block below, give it a new id (song-3, song-4...),
-           change the title/artist, and paste the lyrics between <pre ...> and </pre>.
-           Line breaks are kept exactly as you paste them.
-           Tip: a "<" character in lyrics must be written as &lt; -->
+      <!-- HOW TO ADD A SONG
+           Copy one <article class="song"> block, give it a new id (song-3, song-4 ...)
+           and paste the lyrics between <pre class="lyrics"> and </pre>.
+           Line breaks are kept. Write a "<" in lyrics as &lt;
+           Then add a link to it in the "Pick a song" list at the top. -->
 
       <article class="song" id="song-1">
         <h3>Song Title 1</h3>
-        <p class="artist">Artist Name · Album Title 1</p>
+        <p class="artist">Monstercat · Monstercat 001 - Launch Week</p>
 <pre class="lyrics">
 Paste lyrics here...
 Each line stays on its own line.
@@ -100,7 +98,7 @@ Empty lines between verses are kept too.
 
       <article class="song" id="song-2">
         <h3>Song Title 2</h3>
-        <p class="artist">Artist Name · Album Title 1</p>
+        <p class="artist">Monstercat · Monstercat 001 - Launch Week</p>
 <pre class="lyrics">
 Paste lyrics here...
 </pre>
